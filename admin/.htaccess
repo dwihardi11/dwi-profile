@@ -1,0 +1,59 @@
+# Admin Panel - .htaccess Configuration
+# Allow access to admin panel files
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Allow access to admin files
+Options +Indexes
+
+# Override parent directory restrictions
+<Files "login.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "dashboard.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "project-manage.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "logout.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "skill-manage.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "contact-messages.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Allow all PHP files in admin directory
+<FilesMatch "\.php$">
+    Order allow,deny
+    Allow from all
+    Require all granted
+</FilesMatch>
+
+# Ensure PHP can execute
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
